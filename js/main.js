@@ -6,10 +6,9 @@
   "use strict";
 
   const {
-    DRIVE_PORTFOLIO_URL,
-    heroSlides,
+    WORK_FILES_URL,
     services,
-    pricingPlans,
+    pricingGigs,
     portfolioCategories,
     portfolioItems,
     testimonials,
@@ -21,7 +20,6 @@
 
   document.addEventListener("DOMContentLoaded", () => {
     initHeaderAndNav();
-    initHeroSlider();
     initServicesSection();
     initPricingSection();
     initPortfolioSection();
@@ -31,6 +29,10 @@
     initModalEvents();
     setFooterYear();
   });
+
+  function formatPlanOptionValue(gig, tierItem) {
+    return `${gig.title} — ${tierItem.tier}: ${tierItem.name} (${tierItem.price})`;
+  }
 
   /* 1. Sticky Header, Mobile Drawer & Active Link Highlighting */
   function initHeaderAndNav() {
@@ -92,49 +94,7 @@
     }
   }
 
-  /* 2. Hero Focus Slider */
-  function initHeroSlider() {
-    const labelEl = document.getElementById("hero-slide-label");
-    const titleEl = document.getElementById("hero-slide-title");
-    const descEl = document.getElementById("hero-slide-desc");
-    const dotsEl = document.getElementById("hero-slider-dots");
-    const prevBtn = document.getElementById("hero-prev");
-    const nextBtn = document.getElementById("hero-next");
-
-    if (!labelEl || !titleEl || !descEl || !dotsEl) return;
-
-    let current = 0;
-
-    const renderSlide = (index) => {
-      current = (index + heroSlides.length) % heroSlides.length;
-      const slide = heroSlides[current];
-      labelEl.textContent = slide.label;
-      titleEl.textContent = slide.title;
-      descEl.textContent = slide.description;
-
-      dotsEl.innerHTML = heroSlides
-        .map(
-          (_, idx) =>
-            `<button type="button" class="slider-dot ${
-              idx === current ? "is-active" : ""
-            }" aria-label="Go to highlight ${idx + 1}" data-slide="${idx}"></button>`
-        )
-        .join("");
-    };
-
-    dotsEl.addEventListener("click", (event) => {
-      const btn = event.target.closest("[data-slide]");
-      if (!btn) return;
-      renderSlide(Number(btn.dataset.slide));
-    });
-
-    if (prevBtn) prevBtn.addEventListener("click", () => renderSlide(current - 1));
-    if (nextBtn) nextBtn.addEventListener("click", () => renderSlide(current + 1));
-
-    renderSlide(0);
-  }
-
-  /* 4. Services Grid & Category Tabs */
+  /* 4. Services Grid & Category Filter Buttons */
   function initServicesSection() {
     const grid = document.getElementById("services-grid");
     const tabs = document.getElementById("service-tabs");
@@ -169,7 +129,9 @@
         if (!btn) return;
         activeFilter = btn.dataset.serviceFilter;
         tabs.querySelectorAll(".filter-tab").forEach((tab) => {
-          tab.classList.toggle("is-active", tab === btn);
+          const isMatch = tab === btn;
+          tab.classList.toggle("is-active", isMatch);
+          tab.setAttribute("aria-pressed", String(isMatch));
         });
         renderServices();
       });
@@ -178,54 +140,232 @@
     renderServices();
   }
 
-  /* 5. Pricing Section */
+  /* 5. Pricing Section — 6-Gig Accessible Tabbed Interface */
   function initPricingSection() {
-    const grid = document.getElementById("pricing-grid");
+    const tabsEl = document.getElementById("pricing-tabs");
+    const panelsEl = document.getElementById("pricing-panels");
     const serviceSelect = document.getElementById("contact-service");
-    if (!grid) return;
+    if (!tabsEl || !panelsEl || !Array.isArray(pricingGigs) || pricingGigs.length === 0) {
+      return;
+    }
 
-    grid.innerHTML = pricingPlans
+    tabsEl.innerHTML = pricingGigs
       .map(
-        (plan) => `
-        <article class="pricing-card ${
-          plan.featured ? "pricing-card--featured" : ""
-        }">
-          ${
-            plan.badge
-              ? `<span class="pricing-card__badge">${escapeHtml(plan.badge)}</span>`
-              : ""
-          }
-          <h3 class="pricing-card__title">${escapeHtml(plan.name)}</h3>
-          <div>
-            <span class="pricing-card__price">${escapeHtml(plan.price)}</span>
-            <span class="pricing-card__period">${escapeHtml(plan.period)}</span>
-          </div>
-          <p class="pricing-card__desc">${escapeHtml(plan.description)}</p>
-          <ul class="pricing-card__features">
-            ${plan.features
-              .map(
-                (feat) => `
-                <li>
-                  ${getIcon("check")}
-                  <span>${escapeHtml(feat)}</span>
-                </li>
-              `
-              )
-              .join("")}
-          </ul>
-          <a
-            href="#contact"
-            class="btn ${plan.featured ? "btn--primary" : "btn--secondary"}"
-            data-select-plan="${escapeHtml(plan.name)}"
-          >
-            Choose ${escapeHtml(plan.name)}
-          </a>
-        </article>
+        (gig, idx) => `
+        <button
+          type="button"
+          role="tab"
+          class="pricing-tab"
+          id="tab-${escapeHtml(gig.id)}"
+          data-gig-id="${escapeHtml(gig.id)}"
+          aria-selected="${idx === 0 ? "true" : "false"}"
+          tabindex="${idx === 0 ? "0" : "-1"}"
+        >
+          <span class="pricing-tab__icon" aria-hidden="true">${getIcon(gig.icon)}</span>
+          <span class="pricing-tab__label">
+            <span class="pricing-tab__num">${escapeHtml(gig.gigLabel)}</span>
+            <span class="pricing-tab__title">${escapeHtml(gig.title)}</span>
+          </span>
+        </button>
       `
       )
       .join("");
 
-    grid.addEventListener("click", (event) => {
+    panelsEl.innerHTML = pricingGigs
+      .map((gig, idx) => {
+        const cardsHtml = gig.tiers
+          .map((tierItem) => {
+            const optionValue = formatPlanOptionValue(gig, tierItem);
+            return `
+              <article class="pricing-card ${
+                tierItem.featured ? "pricing-card--featured" : ""
+              }">
+                <div class="pricing-card__top">
+                  <span class="pricing-card__tier">${escapeHtml(tierItem.tier)}</span>
+                  ${
+                    tierItem.badge
+                      ? `<span class="pricing-card__badge">${escapeHtml(tierItem.badge)}</span>`
+                      : ""
+                  }
+                </div>
+
+                <h3 class="pricing-card__title">${escapeHtml(tierItem.name)}</h3>
+
+                <div class="pricing-card__price-row">
+                  <span class="pricing-card__price">${escapeHtml(tierItem.price)}</span>
+                  <span class="pricing-card__period">per package</span>
+                </div>
+
+                <div class="pricing-card__meta">
+                  <span class="pricing-meta-chip">
+                    ${getIcon("clock")}
+                    <span>${escapeHtml(tierItem.delivery)}</span>
+                  </span>
+                  ${
+                    tierItem.revisions
+                      ? `<span class="pricing-meta-chip">
+                          ${getIcon("refresh")}
+                          <span>${escapeHtml(tierItem.revisions)}</span>
+                        </span>`
+                      : ""
+                  }
+                </div>
+
+                <ul class="pricing-card__features" role="list">
+                  ${tierItem.features
+                    .map(
+                      (feat) => `
+                      <li>
+                        ${getIcon("check")}
+                        <span>${escapeHtml(feat)}</span>
+                      </li>
+                    `
+                    )
+                    .join("")}
+                </ul>
+
+                ${
+                  tierItem.additionalSupport || tierItem.totalServicePeriod
+                    ? `<div class="pricing-card__support">
+                        ${
+                          tierItem.additionalSupport
+                            ? `<p class="pricing-card__support-text">
+                                <strong>Additional Support:</strong> ${escapeHtml(
+                                  tierItem.additionalSupport
+                                )}
+                              </p>`
+                            : ""
+                        }
+                        ${
+                          tierItem.totalServicePeriod
+                            ? `<div class="pricing-card__total-period">
+                                ${getIcon("shield")}
+                                <span>Total Service Period: <strong>${escapeHtml(
+                                  tierItem.totalServicePeriod
+                                )}</strong></span>
+                              </div>`
+                            : ""
+                        }
+                      </div>`
+                    : ""
+                }
+
+                <a
+                  href="#contact"
+                  class="btn ${
+                    tierItem.featured ? "btn--primary" : "btn--secondary"
+                  } pricing-card__cta"
+                  data-select-plan="${escapeHtml(optionValue)}"
+                >
+                  Choose ${escapeHtml(tierItem.tier)} (${escapeHtml(tierItem.price)})
+                </a>
+              </article>
+            `;
+          })
+          .join("");
+
+        return `
+          <div
+            class="pricing-panel"
+            id="panel-${escapeHtml(gig.id)}"
+            role="tabpanel"
+            aria-labelledby="tab-${escapeHtml(gig.id)}"
+            ${idx === 0 ? "" : 'hidden="until-found"'}
+          >
+            <div class="pricing-grid">
+              ${cardsHtml}
+            </div>
+          </div>
+        `;
+      })
+      .join("");
+
+    const tabButtons = Array.from(tabsEl.querySelectorAll('[role="tab"]'));
+    const tabPanels = Array.from(panelsEl.querySelectorAll('[role="tabpanel"]'));
+
+    const revealTabHorizontally = (tabBtn) => {
+      if (!tabBtn) return;
+      const listRect = tabsEl.getBoundingClientRect();
+      const tabRect = tabBtn.getBoundingClientRect();
+      const pad = 20;
+      if (tabRect.left < listRect.left + pad) {
+        tabsEl.scrollBy({
+          left: tabRect.left - listRect.left - pad,
+          behavior: "smooth"
+        });
+      } else if (tabRect.right > listRect.right - pad) {
+        tabsEl.scrollBy({
+          left: tabRect.right - listRect.right + pad,
+          behavior: "smooth"
+        });
+      }
+    };
+
+    const selectGig = (gigId, moveFocus = false) => {
+      let activeTab = null;
+
+      tabButtons.forEach((tab) => {
+        const isSelected = tab.dataset.gigId === gigId;
+        tab.setAttribute("aria-selected", String(isSelected));
+        tab.setAttribute("tabindex", isSelected ? "0" : "-1");
+        if (isSelected) activeTab = tab;
+      });
+
+      tabPanels.forEach((panel) => {
+        const isSelected = panel.id === `panel-${gigId}`;
+        if (isSelected) {
+          panel.removeAttribute("hidden");
+        } else {
+          panel.setAttribute("hidden", "until-found");
+        }
+      });
+
+      if (activeTab) {
+        revealTabHorizontally(activeTab);
+        if (moveFocus) {
+          activeTab.focus();
+        }
+      }
+    };
+
+    tabsEl.addEventListener("click", (event) => {
+      const btn = event.target.closest('[role="tab"]');
+      if (!btn) return;
+      selectGig(btn.dataset.gigId, false);
+    });
+
+    tabsEl.addEventListener("keydown", (event) => {
+      const currentTab = event.target.closest('[role="tab"]');
+      if (!currentTab) return;
+      const currentIndex = tabButtons.indexOf(currentTab);
+      if (currentIndex === -1) return;
+
+      let nextIndex = null;
+      if (event.key === "ArrowRight") {
+        nextIndex = (currentIndex + 1) % tabButtons.length;
+      } else if (event.key === "ArrowLeft") {
+        nextIndex = (currentIndex - 1 + tabButtons.length) % tabButtons.length;
+      } else if (event.key === "Home") {
+        nextIndex = 0;
+      } else if (event.key === "End") {
+        nextIndex = tabButtons.length - 1;
+      }
+
+      if (nextIndex !== null) {
+        event.preventDefault();
+        selectGig(tabButtons[nextIndex].dataset.gigId, true);
+      }
+    });
+
+    /* Sync active tab if browser Find-in-Page reveals a hidden="until-found" panel */
+    tabPanels.forEach((panel) => {
+      panel.addEventListener("beforematch", () => {
+        const gigId = panel.id.replace(/^panel-/, "");
+        selectGig(gigId, false);
+      });
+    });
+
+    panelsEl.addEventListener("click", (event) => {
       const link = event.target.closest("[data-select-plan]");
       if (!link || !serviceSelect) return;
       const planName = link.dataset.selectPlan;
@@ -243,11 +383,11 @@
   function initPortfolioSection() {
     const filtersEl = document.getElementById("portfolio-filters");
     const gridEl = document.getElementById("portfolio-grid");
-    const driveLinkEl = document.getElementById("portfolio-drive-link");
+    const workFilesLinkEl = document.getElementById("portfolio-work-files-link");
     if (!filtersEl || !gridEl) return;
 
-    if (driveLinkEl) {
-      driveLinkEl.href = DRIVE_PORTFOLIO_URL;
+    if (workFilesLinkEl) {
+      workFilesLinkEl.href = WORK_FILES_URL;
     }
 
     let activeCategory = "All";
@@ -255,15 +395,19 @@
     const renderFilters = () => {
       filtersEl.innerHTML = portfolioCategories
         .map(
-          (cat) => `
-          <button
-            type="button"
-            class="filter-tab ${cat === activeCategory ? "is-active" : ""}"
-            data-portfolio-cat="${escapeHtml(cat)}"
-          >
-            ${escapeHtml(cat)}
-          </button>
-        `
+          (cat) => {
+            const isActive = cat === activeCategory;
+            return `
+              <button
+                type="button"
+                class="filter-tab ${isActive ? "is-active" : ""}"
+                data-portfolio-cat="${escapeHtml(cat)}"
+                aria-pressed="${String(isActive)}"
+              >
+                ${escapeHtml(cat)}
+              </button>
+            `;
+          }
         )
         .join("");
     };
@@ -327,12 +471,12 @@
           </div>
           <div>
             <a
-              href="${escapeHtml(DRIVE_PORTFOLIO_URL)}"
+              href="${escapeHtml(WORK_FILES_URL)}"
               target="_blank"
               rel="noopener noreferrer"
               class="btn btn--primary"
             >
-              Open Proof Documents in Google Drive
+              Open Work Files in Google Sheets
             </a>
           </div>
         </div>
@@ -451,16 +595,31 @@
     const whatsappSendBtn = document.getElementById("send-whatsapp-btn");
 
     if (serviceSelect) {
-      const planOptions = pricingPlans.map(
-        (p) => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)}</option>`
-      );
-      const serviceOptions = services.map(
-        (s) => `<option value="${escapeHtml(s.title)}">${escapeHtml(s.title)}</option>`
-      );
+      const gigOptGroups = pricingGigs
+        .map((gig) => {
+          const tierOptions = gig.tiers
+            .map((tierItem) => {
+              const val = formatPlanOptionValue(gig, tierItem);
+              return `<option value="${escapeHtml(val)}">${escapeHtml(val)}</option>`;
+            })
+            .join("");
+          return `<optgroup label="${escapeHtml(
+            `${gig.gigLabel} — ${gig.title}`
+          )}">${tierOptions}</optgroup>`;
+        })
+        .join("");
+
+      const serviceOptions = services
+        .map(
+          (s) =>
+            `<option value="${escapeHtml(s.title)}">${escapeHtml(s.title)} (Custom Inquiry)</option>`
+        )
+        .join("");
+
       serviceSelect.innerHTML =
         `<option value="">Select a service or package...</option>` +
-        `<optgroup label="Packages">${planOptions.join("")}</optgroup>` +
-        `<optgroup label="Individual Services">${serviceOptions.join("")}</optgroup>`;
+        gigOptGroups +
+        `<optgroup label="Individual Services">${serviceOptions}</optgroup>`;
     }
 
     document.querySelectorAll("[data-copy-text]").forEach((btn) => {
@@ -579,4 +738,3 @@
     }
   }
 })(window);
-

@@ -1,33 +1,12 @@
 /* ==========================================================================
-   Structured Portfolio Data (Source: Portfolio Website Info.pdf)
+   Structured Portfolio Data (Source: Munna Proatflio.pdf)
    ========================================================================== */
 
 (function (global) {
   "use strict";
 
-  const DRIVE_PORTFOLIO_URL =
-    "https://drive.google.com/drive/u/0/folders/1T51NvtheHHP0vETK05ilcaKi6OtpV-aa";
-
-  const heroSlides = [
-    {
-      label: "Paid Media Scaling",
-      title: "High-Intent Paid Ads Across Google, Meta, TikTok & LinkedIn",
-      description:
-        "Full-funnel campaign architecture designed to lower CPA, capture qualified leads, and maximize ROAS."
-    },
-    {
-      label: "Tracking & Attribution",
-      title: "Bulletproof GA4, GTM & Server-Side Conversion Tracking",
-      description:
-        "Eliminate data blind spots with accurate browser + server tracking, Meta Conversions API, and enhanced ecommerce."
-    },
-    {
-      label: "CRO & Optimization",
-      title: "Continuous Campaign Audits & Profitable Growth",
-      description:
-        "Data-backed bid adjustments, audience refinement, and landing page CRO to scale revenue sustainably."
-    }
-  ];
+  const WORK_FILES_URL =
+    "https://docs.google.com/spreadsheets/d/1js923L5smruOA6VZOg5CBcHquyRivgZrvH7kAh9pO6Y/edit?gid=699683457#gid=699683457";
 
   const services = [
     {
@@ -36,7 +15,7 @@
       category: "paid-ads",
       icon: "search",
       description:
-        "Drive quality traffic, generate qualified leads, and increase conversions through performance-focused Google Ads campaigns."
+        "Create and manage targeted Google Ads campaigns to attract high-intent customers, generate qualified leads, and increase sales while maximizing advertising ROI."
     },
     {
       id: "meta-ads",
@@ -44,7 +23,7 @@
       category: "paid-ads",
       icon: "layers",
       description:
-        "Drive targeted traffic, boost brand awareness, generate quality leads, and increase sales with data-driven Meta Ads campaigns."
+        "Build and optimize Facebook and Instagram advertising campaigns to reach potential customers, increase brand awareness, generate leads, and drive conversions."
     },
     {
       id: "tiktok-ads",
@@ -52,23 +31,23 @@
       category: "paid-ads",
       icon: "video",
       description:
-        "Grow your brand, reach targeted audiences, boost engagement, and drive conversions with strategic TikTok Ads campaigns."
+        "Develop engaging TikTok advertising campaigns to connect with relevant audiences, increase brand visibility, and drive customer engagement and conversions."
     },
     {
       id: "linkedin-ads",
-      title: "LinkedIn",
+      title: "LinkedIn Ads",
       category: "paid-ads",
       icon: "briefcase",
       description:
-        "Grow your brand, reach targeted audiences, boost engagement, and drive conversions with strategic LinkedIn Ads campaigns."
+        "Reach professional audiences and business decision-makers through targeted LinkedIn campaigns designed to generate B2B leads and build brand authority."
     },
     {
       id: "pinterest-ads",
-      title: "Pinterest",
+      title: "Pinterest Ads",
       category: "paid-ads",
       icon: "bookmark",
       description:
-        "Grow your brand, reach targeted audiences, boost engagement, and drive conversions with strategic Pinterest Ads campaigns."
+        "Promote products and services through visually engaging Pinterest campaigns to reach people actively discovering ideas, exploring products, and planning purchases."
     },
     {
       id: "chatgpt-ads",
@@ -76,7 +55,7 @@
       category: "paid-ads",
       icon: "sparkles",
       description:
-        "Grow your brand, reach targeted audiences, boost engagement, and drive conversions with strategic ChatGPT Ads campaigns."
+        "Explore emerging AI advertising opportunities to connect brands with relevant audiences and develop innovative approaches to customer acquisition."
     },
     {
       id: "gtm",
@@ -120,51 +99,474 @@
     }
   ];
 
-  const pricingPlans = [
+  const pricingGigs = [
     {
-      id: "tracking-setup",
-      name: "Tracking & Analytics Setup",
-      price: "$150",
-      period: "one-time",
-      featured: false,
-      description:
-        "Complete, accurate conversion tracking foundation for websites and ecommerce stores.",
-      features: [
-        "Google Tag Manager (GTM) & GA4 setup",
-        "Pixel & Server-Side Conversions API",
-        "Form, Lead & Ecommerce purchase events",
-        "Cross-platform verification & QA report"
+      id: "gig-google-ads",
+      gigLabel: "Gig 01",
+      title: "Google Ads",
+      icon: "search",
+      tiers: [
+        {
+          tier: "Basic",
+          name: "Google Ads Setup",
+          price: "$40",
+          delivery: "5 Days Delivery",
+          revisions: null,
+          featured: false,
+          features: [
+            "Target Audience Research",
+            "Keyword Research",
+            "Ad Copy Creation",
+            "1 Responsive Search Ad",
+            "1 Search/P.Max/Demand Gen Campaign Setup",
+            "Basic Campaign Settings & Optimization",
+            "Campaign Setup & Performance Report",
+            "5 Days Delivery"
+          ],
+          additionalSupport: null,
+          totalServicePeriod: null
+        },
+        {
+          tier: "Standard",
+          name: "Google Ads Management",
+          price: "$100",
+          delivery: "7 Days Delivery",
+          revisions: "3 Revision Rounds",
+          featured: true,
+          badge: "Recommended",
+          features: [
+            "Target Audience Research",
+            "Keyword Research",
+            "Ad Copy Creation",
+            "Up to 2 Responsive Search Ads",
+            "1 Search/P.Max/Demand Gen Campaign Setup",
+            "Campaign Structure Optimization",
+            "Bid Strategy & Budget Review",
+            "Search Terms & Negative Keywords Review",
+            "Campaign Optimization & Monitoring",
+            "Campaign Performance Report",
+            "3 Revision Rounds",
+            "7 Days Delivery"
+          ],
+          additionalSupport:
+            "After delivery, I'll provide an additional 8 days of campaign monitoring and optimization support.",
+          totalServicePeriod: "15 Days"
+        },
+        {
+          tier: "Premium",
+          name: "Advanced Google Ads Management",
+          price: "$200",
+          delivery: "15 Days Delivery",
+          revisions: "5 Revision Rounds",
+          featured: false,
+          features: [
+            "Detailed Target Audience Research",
+            "Advanced Keyword Research",
+            "Ad Copy Creation",
+            "Up to 4 Responsive Search Ads",
+            "Up to 2 Search/P.Max/Demand Gen Campaign Setup",
+            "Campaign Structure Optimization",
+            "Bid Strategy & Budget Review",
+            "Search Terms & Negative Keywords Optimization",
+            "Campaign Optimization & Monitoring",
+            "Performance Analysis",
+            "Detailed Campaign Performance Report",
+            "5 Revision Rounds",
+            "15 Days Delivery"
+          ],
+          additionalSupport:
+            "After delivery, I'll provide an additional 15 days of campaign monitoring and optimization support.",
+          totalServicePeriod: "30 Days"
+        }
       ]
     },
     {
-      id: "growth-ads",
-      name: "Growth Paid Ads Management",
-      price: "$450",
-      period: "/ month",
-      featured: true,
-      badge: "Most Popular",
-      description:
-        "End-to-end paid media management focused on qualified leads, ROAS, and profitable scaling.",
-      features: [
-        "Google Ads & Meta Ads campaign management",
-        "Audience research, ad copy & creative testing",
-        "Conversion tracking & attribution monitoring",
-        "Bi-weekly performance reports & optimization"
+      id: "gig-meta-ads",
+      gigLabel: "Gig 02",
+      title: "Meta Ads",
+      icon: "layers",
+      tiers: [
+        {
+          tier: "Basic",
+          name: "Meta Ads Setup",
+          price: "$40",
+          delivery: "5 Days Delivery",
+          revisions: null,
+          featured: false,
+          features: [
+            "Target Audience Research",
+            "Ad Copy Creation",
+            "1 Ad Setup Using Client-Provided Image or Video",
+            "1 Meta Ads Campaign Setup",
+            "Basic Campaign Settings & Optimization",
+            "Campaign Setup & Initial Performance Report",
+            "5 Days Delivery"
+          ],
+          additionalSupport: null,
+          totalServicePeriod: null
+        },
+        {
+          tier: "Standard",
+          name: "Meta Ads Management",
+          price: "$100",
+          delivery: "7 Days Delivery",
+          revisions: "3 Revision Rounds",
+          featured: true,
+          badge: "Recommended",
+          features: [
+            "Target Audience Research",
+            "Ad Copy Creation",
+            "Up to 2 Ads Using Client-Provided Images or Videos",
+            "1 Meta Ads Campaign Setup",
+            "Audience & Placement Optimization",
+            "Budget & Bidding Review",
+            "Campaign Optimization & Monitoring",
+            "Ad Performance Analysis",
+            "Campaign Performance Report",
+            "3 Revision Rounds",
+            "7 Days Delivery"
+          ],
+          additionalSupport:
+            "After delivery, I'll provide an additional 8 days of campaign monitoring and optimization support.",
+          totalServicePeriod: "15 Days"
+        },
+        {
+          tier: "Premium",
+          name: "Advanced Meta Ads Management",
+          price: "$200",
+          delivery: "15 Days Delivery",
+          revisions: "3 Revision Rounds",
+          featured: false,
+          features: [
+            "Detailed Target Audience Research",
+            "Ad Copy Creation",
+            "Up to 4 Ads Using Client-Provided Images or Videos",
+            "Up to 2 Meta Ads Campaigns",
+            "Audience & Placement Analysis",
+            "Retargeting Audience Review (If Applicable)",
+            "Budget & Bidding Strategy Review",
+            "Campaign Optimization & Monitoring",
+            "Performance Analysis",
+            "Detailed Campaign Performance Report",
+            "3 Revision Rounds",
+            "15 Days Delivery"
+          ],
+          additionalSupport:
+            "After delivery, I'll provide an additional 15 days of campaign monitoring and optimization support.",
+          totalServicePeriod: "30 Days"
+        }
       ]
     },
     {
-      id: "full-funnel",
-      name: "Full-Funnel Scale & Audit",
-      price: "Custom",
-      period: "tailored quote",
-      featured: false,
-      description:
-        "Multi-channel growth strategy for brands scaling across Paid Ads, Merchant Center & CRM.",
-      features: [
-        "Multi-platform Ads (Google, Meta, TikTok, LinkedIn)",
-        "Google Merchant Center & Shopping feed optimization",
-        "Deep campaign audit & wasted-spend elimination",
-        "CRO recommendations & CRM funnel alignment"
+      id: "gig-tiktok-ads",
+      gigLabel: "Gig 03",
+      title: "TikTok Ads",
+      icon: "video",
+      tiers: [
+        {
+          tier: "Basic",
+          name: "TikTok Ads Setup",
+          price: "$40",
+          delivery: "5 Days Delivery",
+          revisions: null,
+          featured: false,
+          features: [
+            "Target Audience Research",
+            "Ad Copy Creation",
+            "1 Ad Setup Using Client-Provided Video",
+            "1 TikTok Ads Campaign Setup",
+            "Basic Campaign Settings & Optimization",
+            "Campaign Setup & Initial Performance Report",
+            "5 Days Delivery"
+          ],
+          additionalSupport: null,
+          totalServicePeriod: null
+        },
+        {
+          tier: "Standard",
+          name: "TikTok Ads Management",
+          price: "$100",
+          delivery: "7 Days Delivery",
+          revisions: "3 Revision Rounds",
+          featured: true,
+          badge: "Recommended",
+          features: [
+            "Target Audience Research",
+            "Ad Copy Creation",
+            "Up to 2 Ads Using Client-Provided Videos",
+            "1 TikTok Ads Campaign Setup",
+            "TikTok Pixel Verification",
+            "Audience & Placement Optimization",
+            "Budget Review",
+            "Campaign Optimization & Monitoring",
+            "Campaign Performance Report",
+            "3 Revision Rounds",
+            "7 Days Delivery"
+          ],
+          additionalSupport:
+            "After delivery, I'll provide an additional 8 days of campaign monitoring and optimization support.",
+          totalServicePeriod: "15 Days"
+        },
+        {
+          tier: "Premium",
+          name: "Advanced TikTok Ads Management",
+          price: "$200",
+          delivery: "15 Days Delivery",
+          revisions: "3 Revision Rounds",
+          featured: false,
+          features: [
+            "Detailed Target Audience Research",
+            "Ad Copy Creation",
+            "Up to 4 Ads Using Client-Provided Videos",
+            "Up to 2 TikTok Ads Campaigns",
+            "TikTok Pixel & Event Tracking Review",
+            "Audience & Retargeting Analysis (If Applicable)",
+            "Budget & Bidding Strategy Review",
+            "Campaign Optimization & Monitoring",
+            "Performance Analysis",
+            "Detailed Campaign Performance Report",
+            "3 Revision Rounds",
+            "15 Days Delivery"
+          ],
+          additionalSupport:
+            "After delivery, I'll provide an additional 15 days of campaign monitoring and optimization support.",
+          totalServicePeriod: "30 Days"
+        }
+      ]
+    },
+    {
+      id: "gig-tracking-analytics",
+      gigLabel: "Gig 04",
+      title: "Tracking & Analytics",
+      icon: "code",
+      tiers: [
+        {
+          tier: "Basic",
+          name: "GA4 & GTM Setup",
+          price: "$40",
+          delivery: "3 Days Delivery",
+          revisions: null,
+          featured: false,
+          features: [
+            "Google Tag Manager Installation",
+            "GA4 Property Configuration",
+            "GA4 & GTM Integration",
+            "Basic Pageview Tracking",
+            "Tag Assistant Verification",
+            "GA4 Realtime Testing",
+            "Basic Tracking Report",
+            "3 Days Delivery"
+          ],
+          additionalSupport: null,
+          totalServicePeriod: null
+        },
+        {
+          tier: "Standard",
+          name: "Conversion Tracking Setup",
+          price: "$100",
+          delivery: "5 Days Delivery",
+          revisions: "3 Revision Rounds",
+          featured: true,
+          badge: "Recommended",
+          features: [
+            "GA4 & GTM Configuration",
+            "Up to 5 GA4 Tracking Events",
+            "Form Submission Tracking (If Applicable)",
+            "Button Click Tracking (If Applicable)",
+            "Google Ads Conversion Tracking Setup",
+            "Event Testing & Debugging",
+            "Conversion Tracking Report",
+            "3 Revision Rounds",
+            "5 Days Delivery"
+          ],
+          additionalSupport:
+            "After delivery, I'll provide an additional 5 days of support for tracking verification and minor adjustments.",
+          totalServicePeriod: "10 Days"
+        },
+        {
+          tier: "Premium",
+          name: "Advanced & E-commerce Tracking",
+          price: "$200",
+          delivery: "15 Days Delivery",
+          revisions: "3 Revision Rounds",
+          featured: false,
+          features: [
+            "Advanced GTM Configuration",
+            "GA4 Configuration & Integration",
+            "Up to 10 Tracking Events",
+            "E-commerce Data Layer Review (If Applicable)",
+            "E-commerce Event Tracking",
+            "View Item Tracking",
+            "Add to Cart Tracking",
+            "Begin Checkout Tracking",
+            "Purchase Tracking",
+            "Google Ads Conversion Tracking",
+            "Cross-Domain Tracking (If Applicable)",
+            "Complete Event Testing & Debugging",
+            "Tracking Documentation & Report",
+            "3 Revision Rounds",
+            "15 Days Delivery"
+          ],
+          additionalSupport:
+            "After delivery, I'll provide an additional 15 days of support for tracking verification and minor adjustments.",
+          totalServicePeriod: "30 Days"
+        }
+      ]
+    },
+    {
+      id: "gig-gmc",
+      gigLabel: "Gig 05",
+      title: "Google Merchant Center",
+      icon: "shopping",
+      tiers: [
+        {
+          tier: "Basic",
+          name: "Google Merchant Center Setup",
+          price: "$30",
+          delivery: "3 Days Delivery",
+          revisions: null,
+          featured: false,
+          features: [
+            "Merchant Center Account Review",
+            "Basic Account Configuration",
+            "Website Verification & Claiming (If Applicable)",
+            "Shipping & Tax Settings Review",
+            "Product Feed Source Review",
+            "Basic Product Diagnostics",
+            "3 Days Delivery"
+          ],
+          additionalSupport: null,
+          totalServicePeriod: null
+        },
+        {
+          tier: "Standard",
+          name: "Product Feed Optimization",
+          price: "$60",
+          delivery: "5 Days Delivery",
+          revisions: "3 Revision Rounds",
+          featured: true,
+          badge: "Recommended",
+          features: [
+            "Merchant Center Setup or Configuration",
+            "Product Feed Source Review",
+            "Up to 30 Products Optimization",
+            "Product Title Optimization",
+            "Product Description Optimization",
+            "Product Category & Attribute Optimization",
+            "Product Data Quality Review",
+            "Feed Error Review",
+            "Final Optimization Report",
+            "3 Revision Rounds",
+            "5 Days Delivery"
+          ],
+          additionalSupport: null,
+          totalServicePeriod: null
+        },
+        {
+          tier: "Premium",
+          name: "Google Merchant Center Optimization",
+          price: "$120",
+          delivery: "10 Days Delivery",
+          revisions: "3 Revision Rounds",
+          featured: false,
+          features: [
+            "Complete Merchant Center Account Review",
+            "Product Feed Source Review",
+            "Up to 100 Products Optimization",
+            "Product Title & Description Optimization",
+            "Product Feed Optimization",
+            "Product Category & Attribute Optimization",
+            "Product Attribute & Data Quality Review",
+            "Product Disapproval Diagnosis",
+            "Feed Errors & Diagnostics Review",
+            "Product Policy Diagnostics",
+            "Performance Review (If Data Available)",
+            "Final Optimization Report",
+            "3 Revision Rounds",
+            "10 Days Delivery"
+          ],
+          additionalSupport: null,
+          totalServicePeriod: null
+        }
+      ]
+    },
+    {
+      id: "gig-campaign-audit",
+      gigLabel: "Gig 06",
+      title: "Campaign Audit & Optimization",
+      icon: "sliders",
+      tiers: [
+        {
+          tier: "Basic",
+          name: "Basic Campaign Audit",
+          price: "$40",
+          delivery: "3 Days Delivery",
+          revisions: null,
+          featured: false,
+          features: [
+            "1 Ad Platform (Google Ads or Meta Ads)",
+            "1 Campaign Review",
+            "Keyword & Audience Review",
+            "Basic Performance Analysis",
+            "Budget & Bidding Review",
+            "3–5 Actionable Recommendations",
+            "Audit Summary Report",
+            "3 Days Delivery"
+          ],
+          additionalSupport: null,
+          totalServicePeriod: null
+        },
+        {
+          tier: "Standard",
+          name: "Advanced Campaign Audit",
+          price: "$100",
+          delivery: "5 Days Delivery",
+          revisions: "2 Revision Rounds",
+          featured: true,
+          badge: "Recommended",
+          features: [
+            "1 Ad Platform (Google Ads or Meta Ads)",
+            "Up to 5 Campaign Reviews",
+            "Campaign Structure Analysis",
+            "Audience & Targeting Analysis",
+            "Budget & Bidding Analysis",
+            "Conversion Tracking Assessment",
+            "Performance & Wasted-Spend Analysis",
+            "Optimization Recommendations",
+            "Detailed Audit Report",
+            "2 Revision Rounds",
+            "5 Days Delivery"
+          ],
+          additionalSupport:
+            "After delivery, I'll provide an additional 5 days of support for audit clarification and optimization guidance.",
+          totalServicePeriod: "10 Days"
+        },
+        {
+          tier: "Premium",
+          name: "Complete Marketing Audit",
+          price: "$200",
+          delivery: "10 Days Delivery",
+          revisions: "2 Revision Rounds",
+          featured: false,
+          features: [
+            "Up to 2 Ad Platforms (Google Ads & Meta Ads)",
+            "Up to 10 Campaign Reviews",
+            "Campaign Structure Analysis",
+            "Audience & Targeting Analysis",
+            "Budget & Bidding Analysis",
+            "Conversion Tracking Assessment",
+            "Performance & Wasted-Spend Analysis",
+            "Landing Page & Funnel Recommendations",
+            "Cross-Platform Performance Analysis",
+            "Priority Optimization Roadmap",
+            "Comprehensive Audit Report",
+            "2 Revision Rounds",
+            "10 Days Delivery"
+          ],
+          additionalSupport:
+            "After delivery, I'll provide an additional 20 days of support for audit clarification and optimization guidance.",
+          totalServicePeriod: "30 Days"
+        }
       ]
     }
   ];
@@ -173,8 +575,8 @@
     "All",
     "Google Ads",
     "Meta Ads",
-    "Tiktok Ads",
-    "Linkedin Ads",
+    "TikTok Ads",
+    "LinkedIn Ads",
     "Pinterest Ads",
     "ChatGPT Ads",
     "Browser & Server Tracking",
@@ -215,7 +617,7 @@
     },
     {
       id: "p-tiktok-ads",
-      category: "Tiktok Ads",
+      category: "TikTok Ads",
       title: "Short-Form Video Acquisition Funnel",
       metric: "-44% CPA",
       summary:
@@ -229,7 +631,7 @@
     },
     {
       id: "p-linkedin-ads",
-      category: "Linkedin Ads",
+      category: "LinkedIn Ads",
       title: "Decision-Maker ABM Lead Gen Campaign",
       metric: "4.1% CTR",
       summary:
@@ -303,7 +705,7 @@
       title: "Clean DataLayer & Multi-Step Form Tracking",
       metric: "100% Event QA",
       summary:
-        "Architected a scalable GTM container tracking scroll depth, CTA clicks,Calendly bookings, and ecommerce.",
+        "Architected a scalable GTM container tracking scroll depth, CTA clicks, Calendly bookings, and ecommerce.",
       challenge:
         "Legacy hardcoded scripts slowed page speed and broke on form updates.",
       strategy:
@@ -408,14 +810,12 @@
   ];
 
   global.PortfolioData = {
-    DRIVE_PORTFOLIO_URL,
-    heroSlides,
+    WORK_FILES_URL,
     services,
-    pricingPlans,
+    pricingGigs,
     portfolioCategories,
     portfolioItems,
     testimonials,
     blogPosts
   };
 })(window);
-
